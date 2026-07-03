@@ -123,8 +123,10 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
    ![](images/Final_page.jpg)
 
-13. Perform the following to activate the haptic motor:
+13. Perform the following to activate the first haptic motor:
     - Click the **Start haptic actuator** button from the web page
+    - Click the **Change vibration pattern** button to set a new set of vibration waveforms
+    - Click the **Test all** button to run all vibration patterns on the motor
     > **Note:** This is applicable only supported for PSOC&trade; Edge E84 Evaluation kit.
 
 

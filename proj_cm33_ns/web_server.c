@@ -998,7 +998,7 @@ void display_configuration(void)
         APP_INFO(("Open a web browser of your choice and enter the URL %s\r\n", http_url));
         APP_INFO(("This opens up the the home page for web server application.\r\n"));
         APP_INFO(("Enter the name and password of an existing Wi-Fi network and click the button \r\n"));
-        APP_INFO(("If the success page loads, click the \"Display Device Data\" button to control the actuator \r\n"));
+        APP_INFO(("If the success page loads, click the \"Display Device Data\" button to control the actuator(s) \r\n"));
         APP_INFO(("If the fail page loads, click the button to enter new credentials \r\n"));
         APP_INFO(("********************************************************************************************\r\n"));
     }
@@ -1029,7 +1029,7 @@ void display_configuration(void)
         APP_INFO(("******************************************************************\r\n"));
         APP_INFO(("On a device connected to the '%s' Wi-Fi network, \r\n", associated_ap_info.SSID));
         APP_INFO(("Open a web browser and go to: %s\r\n", http_url));
-        APP_INFO(("Press the button to activate the haptic motor.\r\n"));
+        APP_INFO(("Press the button to activate the haptic motor(s).\r\n"));
         APP_INFO(("******************************************************************\r\n"));
     }
 }
