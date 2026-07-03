@@ -2,7 +2,7 @@
 
 This code example demonstrates Wi-Fi provisioning via a SoftAP and setting up a web server using the PSOC&trade; Edge MCU with AIROC&trade; CYW55513 Wi-Fi & Bluetooth&reg; combo chip.
 
-In this example, the PSOC&trade; Edge MCU device is configured in AP (Access Point)+STA (Station) concurrent mode. It starts an HTTP (Hypertext Transfer Protocol) web server while in AP+STA concurrent mode and hosts an HTTP web page. The kit can be connected to the desired Wi-Fi network using the credentials entered via this HTTP web page. After connecting to the specified Wi-Fi network, the device is reconfigured to start a new HTTP web server. The new web server displays the buttons to change the brightness of an LED from a web page. It also uses CapSense buttons and Slider to control the brightness of an LED.
+In this example, the PSOC&trade; Edge MCU device is configured in AP (Access Point)+STA (Station) concurrent mode. It starts an HTTP (Hypertext Transfer Protocol) web server while in AP+STA concurrent mode and hosts an HTTP web page. The kit can be connected to the desired Wi-Fi network using the credentials entered via this HTTP web page. After connecting to the specified Wi-Fi network, the device is reconfigured to start a new HTTP web server. The new web server displays multiple buttons to start, change the vibration pattern and test all patterns for multiple haptic actuators connected to the board using I2C and motor drivers.
 
 This code example has a three project structure: CM33 secure, CM33 non-secure, and CM55 projects. All three projects are programmed to the external QSPI flash and executed in Execute in Place (XIP) mode. Extended boot launches the CM33 secure project from a fixed location in the external flash, which then configures the protection settings and launches the CM33 non-secure application. Additionally, CM33 non-secure application enables CM55 CPU and launches the CM55 application.
 
@@ -88,14 +88,14 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
    **Figure 1. Terminal output on program startup**
 
-   ![](images/terminal-output.png)
+   ![](images/SM_11.png)
 
 7. Connect your PC to the SoftAP using the credentials updated in **Step 3**
 8. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that was updated in **Step 3**. This will open the home page for the web server application. This will look like the following:
 
    **Figure 2. Wi-Fi web server - home page**
 
-   ![](images/web_server_homepage.png)
+   ![](images/First_homepage.jpg)
 
 9. If the Wi-Fi network and its credentials are already known, enter those directly and click **Connect to Wi-Fi**. This sends an HTTP `POST` command to the server running on the kit. If the credentials entered by you are correct, you will be redirected to a page where you have options to return to the home page or display the device data as shown in **Figure 3**.
 
@@ -109,38 +109,22 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
    ![](images/wifi_connect_failed_response.png)
 
-10. If the Wi-Fi APs are unknown, click **Scan for Wi-Fi Access Points** to perform a Wi-Fi scan to get the list of available APs. This action sends an HTTP `GET` command to the server running on the .
-   This redirects to another web page which is populated with the list of available Wi-Fi APs. The list of available APs  is returned by the server as a response to the HTTP `GET` command. The web page will also contain a login form to enter Wi-Fi credentials. The web page will look like as shown in **Figure 5**
+10. After the device is successfully connected to the network, click **Display Device Data**. This will show on Serial Monitor a new IP address.
 
-   **Figure 5. Available access points**
+   **Figure 5. UART - instructions to view the device data**
 
-   ![](images/scan_ap_list.png)
+   ![](images/SM_44.png)
 
-> **Note:** Step 10 is required only if step 9 is not successful.
+11. Connect your PC to the same Wi-Fi access point (AP) whose credentials you entered in either **Step 9**
 
-11. After the device is successfully connected to the network, click **Display Device Data**. This will redirect you to another web page, which provides instructions to follow the steps in the UART terminal to view the device data
+12. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that is displayed on the UART terminal. This will open the web page that displays the real-time device data
 
-   **Figure 6. Display device data - redirect web page**
+   **Figure 6. Device data - web page**
 
-   ![](images/device_data_redirect_page.png)
+   ![](images/Final_page.jpg)
 
-
-   **Figure 7. UART - instructions to view the device data**
-
-   ![](images/device_data_uart_instructions.png)
-
-12. Connect your PC to the same Wi-Fi access point (AP) whose credentials you entered in either **Step 9** or **Step 10**
-
-13. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that is displayed on the UART terminal. This will open the web page that displays the real-time device data
-
-   **Figure 8. Device data - web page**
-
-   ![](images/device_data_logger.png)
-
-14. Perform one of the following to vary the brightness of the USER_LED3:
-    - Click the **Increase**/**Decrease** button from the web page
-    - Touch the CAPSENSE&trade; slider at different positions
-    - Touch the CAPSENSE&trade; button (BTN1/BTN0)
+13. Perform the following to activate the haptic motor:
+    - Click the **Start haptic actuator** button from the web page
     > **Note:** This is applicable only supported for PSOC&trade; Edge E84 Evaluation kit.
 
 
