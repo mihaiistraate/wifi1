@@ -64,17 +64,17 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
 **Note**: The idle power mode configuration in the device configurator is set to CPU Sleep to enable LED blinking, which is controlled by PWMs. You can change the idle power mode to Deep Sleep to allow the device to enter Deep Sleep mode; however, this may affect PWM functionality.
 
-1. Connect the board to your PC using the provided USB cable, which is connected through the KitProg3 USB connector
+1. Connect the board to your PC using the provided USB cable, which is connected through the KitProg3 USB connector.
 
-2. Program the PSOC&trade; 4000T CAPSENSE&trade; device by following the [Steps to Program PSOC&trade; 4000T using DFU Host Tool](#steps-to-program-psoc-4000t-using-the-dfu-host-tool) section
+2. Program the PSOC&trade; 4000T CAPSENSE&trade; device by following the [Steps to Program PSOC&trade; 4000T using DFU Host Tool](#steps-to-program-psoc-4000t-using-the-dfu-host-tool) section.
    
    **Note:** Once you program the application on PSOC&trade; 4000T CAPSENSE&trade; device, the program counter switches from bootloader to the application. If you need to program the PSOC&trade; 4000T CAPSENSE&trade; device using DFU Host Tool again, the program counter needs to be reset to the bootloader mode, allowing it to receive and install the new application. Refer to the instructions provided in the provided in the [Switching to Bootloader from the Application on PSOC&trade; 4000T CAPSENSE&trade; device](#switching-to-bootloader-from-the-application-on-psoc-4000t-capsense-device) section to switch back to bootloader. This is applicable only supported for PSOC&trade; Edge E84 Evaluation kit.
 
-3. (Optional) Open *web_server.h* from the *proj_cm33_ns* folder and modify the `SOFTAP_SSID`, `SOFTAP_PASSWORD`, and `SOFTAP_SECURITY_TYPE` macros to the desired values for the SoftAP
+3. (Optional) Open *web_server.h* from the *proj_cm33_ns* folder and modify the `SOFTAP_SSID`, `SOFTAP_PASSWORD`, and `SOFTAP_SECURITY_TYPE` macros to the desired values for the SoftAP.
 
-   All possible security types are defined in the `cy_wcm_security_t` structure in the *cy_wcm.h* file
+   All possible security types are defined in the `cy_wcm_security_t` structure in the *cy_wcm.h* file.
 
-4. Modify the IP address assigned to the SoftAP by updating the value of the `SOFTAP_IP_ADDRESS` macro, which is defined in the *web_server.h* file
+4. Modify the IP address assigned to the SoftAP by updating the value of the `SOFTAP_IP_ADDRESS` macro, which is defined in the *web_server.h* file.
 
    For example, if you are assigning the SoftAP with the IP address `192.168.0.2`, update the macro as follows:
    ```
@@ -82,15 +82,15 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
    ```
 > **Note:** Build the application if there are any changes made
 
-5. Open a terminal program and select the KitProg3 COM port. Set the serial port parameters to 8N1 and 115200 baud
+5. Open a terminal program and select the KitProg3 COM port. Set the serial port parameters to 8N1 and 115200 baud.
 
-6. After programming, the application starts automatically. Confirm that "PSOC Edge MCU: Wi-Fi Web Server" is displayed on the UART terminal
+6. After programming, the application starts automatically. Confirm that "PSOC Edge MCU: Wi-Fi Web Server" is displayed on the UART terminal.
 
    **Figure 1. Terminal output on program startup**
 
    ![](images/SM_11.png)
 
-7. Connect your PC to the SoftAP using the credentials updated in **Step 3**
+7. Connect your PC to the SoftAP using the credentials updated in **Step 3**.
 8. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that was updated in **Step 3**. This will open the home page for the web server application. This will look like the following:
 
    **Figure 2. Wi-Fi web server - home page**
@@ -103,7 +103,7 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
    ![](images/wifi_connect_success_response.png)
 
-   If the credentials are incorrect, you will have only one option, that is to return back to the home page as shown in **Figure 4**
+   If the credentials are incorrect, you will have only one option, that is to return back to the home page as shown in **Figure 4**.
 
    **Figure 4. Connection to Wi-Fi failed**
 
@@ -115,18 +115,18 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
    ![](images/SM_44.png)
 
-11. Connect your PC to the same Wi-Fi access point (AP) whose credentials you entered in either **Step 9**
+11. Connect your PC to the same Wi-Fi access point (AP) whose credentials you entered in either **Step 9**.
 
-12. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that is displayed on the UART terminal. This will open the web page that displays the real-time device data
+12. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that is displayed on the UART terminal. This will open the web page that can control the device.
 
    **Figure 6. Device data - web page**
 
    ![](images/Final_page.jpg)
 
-13. Perform the following to activate the first haptic motor:
-    - Click the **Start haptic actuator** button from the web page
-    - Click the **Change vibration pattern** button to set a new set of vibration waveforms
-    - Click the **Test all** button to run all vibration patterns on the motor
+13. Perform the following to activate, change the vibration pattern or test the x haptic motor:
+    - Click the **Start motor x** button from the web page
+    - Click the **Normal Pattern** dropdown to set a new set of vibration waveforms; there are 3 in total
+    - Click the **Test all patterns** button to run all vibration patterns on the x motor
     > **Note:** This is applicable only supported for PSOC&trade; Edge E84 Evaluation kit.
 
 
