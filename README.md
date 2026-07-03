@@ -115,7 +115,7 @@ See [Using the code example](docs/using_the_code_example.md) for instructions on
 
    ![](images/SM_44.png)
 
-11. Connect your PC to the same Wi-Fi access point (AP) whose credentials you entered in either **Step 9**.
+11. Connect your PC to the same Wi-Fi access point (AP) whose credentials you entered in **Step 8**.
 
 12. Open the web browser of your choice and enter the URL `http://<IP address>:80`, where the IP address is the one that is displayed on the UART terminal. This will open the web page that can control the device.
 
